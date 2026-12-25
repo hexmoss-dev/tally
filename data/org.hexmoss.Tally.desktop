@@ -1,0 +1,19 @@
+[Desktop Entry]
+Name=Calculator
+Name[ru]=Калькулятор
+Name[uk]=Калькулятор
+GenericName=Calculator
+GenericName[ru]=Калькулятор
+GenericName[uk]=Калькулятор
+Comment=Do arithmetic
+Comment[ru]=Выполняйте вычисления
+Comment[uk]=Виконуйте обчислення
+Exec=tally
+Icon=org.hexmoss.Tally
+Terminal=false
+Type=Application
+Categories=Utility;Calculator;
+Keywords=Tally;Calculator;Arithmetic;Math;Numbers;Percent;
+Keywords[ru]=Tally;Calculator;Arithmetic;Math;Numbers;Percent;калькулятор;арифметика;математика;вычисления;проценты;
+Keywords[uk]=Tally;Calculator;Arithmetic;Math;Numbers;Percent;калькулятор;арифметика;математика;обчислення;відсотки;
+StartupNotify=true

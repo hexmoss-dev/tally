@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>org.hexmoss.Tally</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <name>Calculator</name>
+  <name xml:lang="ru">Калькулятор</name>
+  <name xml:lang="uk">Калькулятор</name>
+  <summary>Do arithmetic</summary>
+  <summary xml:lang="ru">Вычисления</summary>
+  <summary xml:lang="uk">Обчислення</summary>
+  <description>
+    <p>Tally is a desktop calculator written in Rust. It evaluates arithmetic expressions with exact base-10 decimal math so values such as 0.1 + 0.2 never drift.</p>
+    <p xml:lang="ru">Tally — настольный калькулятор, написанный на Rust. Он вычисляет арифметические выражения с точной десятичной арифметикой, поэтому выражения вроде 0.1 + 0.2 не накапливают погрешность.</p>
+    <p xml:lang="uk">Tally — настільний калькулятор, написаний на Rust. Він обчислює арифметичні вирази з точною десятковою арифметикою, тож вирази на кшталт 0.1 + 0.2 не накопичують похибку.</p>
+    <ul>
+      <li>Exact base-10 decimal arithmetic with checked overflow and clean division rounding</li>
+      <li xml:lang="ru">Точная десятичная арифметика с проверкой переполнения и аккуратным округлением при делении</li>
+      <li xml:lang="uk">Точна десяткова арифметика з перевіркою переповнення та охайним округленням під час ділення</li>
+      <li>Operator precedence, nested parentheses, percentages, unary sign toggle, clear entry, and all clear</li>
+      <li xml:lang="ru">Приоритет операций, вложенные скобки, проценты, смена знака, очистка ввода и полная очистка</li>
+      <li xml:lang="uk">Пріоритет операцій, вкладені дужки, відсотки, зміна знака, очищення введення й повне очищення</li>
+      <li>Live expression preview while typing and chaining operations on the previous result</li>
+      <li xml:lang="ru">Предварительный результат во время ввода и продолжение вычислений с предыдущим результатом</li>
+      <li xml:lang="uk">Попередній результат під час введення та продовження обчислень із попереднім результатом</li>
+      <li>Toggleable calculation history sidebar with click-to-reuse and undoable clear</li>
+      <li xml:lang="ru">Скрываемая боковая панель истории вычислений с повторным использованием результатов и отменой очистки</li>
+      <li xml:lang="uk">Бічна панель історії обчислень із повторним використанням результатів і скасуванням очищення</li>
+      <li>Full keyboard, numpad, and clipboard copy and paste support</li>
+      <li xml:lang="ru">Полная поддержка клавиатуры, цифровой панели, копирования и вставки через буфер обмена</li>
+      <li xml:lang="uk">Повна підтримка клавіатури, цифрового блоку, копіювання та вставлення через буфер обміну</li>
+    </ul>
+  </description>
+  <launchable type="desktop-id">org.hexmoss.Tally.desktop</launchable>
+  <url type="homepage">https://github.com/hexmoss-dev/tally</url>
+  <url type="bugtracker">https://github.com/hexmoss-dev/tally/issues</url>
+  <url type="vcs-browser">https://github.com/hexmoss-dev/tally</url>
+  <developer id="org.hexmoss">
+    <name>sachesi</name>
+    <name xml:lang="ru">sachesi</name>
+    <name xml:lang="uk">sachesi</name>
+  </developer>
+  <branding>
+    <color type="primary" scheme_preference="light">#d3eaea</color>
+    <color type="primary" scheme_preference="dark">#096566</color>
+  </branding>
+  <content_rating type="oars-1.1"/>
+  <provides>
+    <binary>tally</binary>
+  </provides>
+  <requires>
+    <display_length compare="ge">360</display_length>
+  </requires>
+  <supports>
+    <control>pointing</control>
+    <control>keyboard</control>
+    <control>touch</control>
+  </supports>
+  <releases>
+    <release version="0.1.0" date="2026-12-25">
+      <description>
+        <p>First standalone release of Calculator with exact base-10 arithmetic, parentheses, percentages, live preview, keyboard and clipboard support, calculation history, and English, Russian, and Ukrainian localization.</p>
+        <p xml:lang="ru">Первый самостоятельный выпуск Калькулятора с точной десятичной арифметикой, скобками, процентами, предпросмотром результата, поддержкой клавиатуры и буфера обмена, историей вычислений и локализацией на английский, русский и украинский языки.</p>
+        <p xml:lang="uk">Перший окремий випуск Калькулятора з точною десятковою арифметикою, дужками, відсотками, попереднім результатом, підтримкою клавіатури й буфера обміну, історією обчислень та локалізацією англійською, російською й українською мовами.</p>
+      </description>
+    </release>
+  </releases>
+</component>
