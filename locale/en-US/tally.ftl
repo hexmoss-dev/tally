@@ -50,10 +50,10 @@ toast-paste-invalid = Clipboard does not contain a valid expression
 toast-history-cleared = History cleared
 
 shortcut-section-calculator = Calculator
-shortcut-evaluate = Evaluate expression
-shortcut-backspace = Delete last character
-shortcut-clear-entry = Clear current entry
-shortcut-all-clear = All clear
-shortcut-copy = Copy result
-shortcut-paste = Paste expression
-shortcut-toggle-history = Show or hide history
+shortcut-evaluate = Evaluate Expression
+shortcut-backspace = Delete Last Character
+shortcut-clear-entry = Clear Current Entry
+shortcut-all-clear = All Clear
+shortcut-copy = Copy Result
+shortcut-paste = Paste Expression
+shortcut-toggle-history = Show or Hide History

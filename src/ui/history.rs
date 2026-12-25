@@ -35,7 +35,13 @@ pub(crate) fn panel(calculator: &Calculator) -> View<Message> {
         let rows: Vec<View<Message>> = entries.iter().map(history_row).collect();
         scroll(
             Axis::Down,
-            card_list(rows).on_glass().animated().margin(LIST_MARGIN),
+            col![
+                card_list(rows)
+                    .on_glass()
+                    .animated()
+                    .margin(LIST_MARGIN)
+                    .key("history-list"),
+            ],
         )
         .expand()
         .into()

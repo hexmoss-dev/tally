@@ -235,6 +235,25 @@ fn history_sidebar_reuse_and_undoable_clear_on_wide_and_narrow_windows() {
 }
 
 #[test]
+fn history_card_hugs_entries_instead_of_stretching_to_panel_height() {
+    let mut wide = wide_driver();
+    wide.shortcut("6");
+    wide.shortcut("asterisk");
+    wide.shortcut("7");
+    wide.shortcut("Return");
+    wide.shortcut("F8");
+
+    let card = wide
+        .drawn_background_of_key("history-list")
+        .expect("history card background");
+    assert!(
+        card.rect.height < 140.0,
+        "single-entry history card should hug its row, got height {}",
+        card.rect.height
+    );
+}
+
+#[test]
 fn noop_messages_leave_display_revision_unchanged() {
     let mut app = compact_driver();
     assert_eq!(app.with(|tally| tally.display_revision), 0);
