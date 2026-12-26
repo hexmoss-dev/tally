@@ -151,9 +151,15 @@ pub(crate) fn format_display_expr(input: &str) -> String {
     out.trim_end().to_owned()
 }
 
+/// Caps raw clipboard text scanned by `sanitize_paste` (256 expression chars plus separators).
+const MAX_PASTE_BYTES: usize = 4096;
+
 /// Normalizes clipboard text into a clean ASCII expression if it parses and
 /// evaluates without error; returns `None` for non-expressions.
 pub(crate) fn sanitize_paste(input: &str) -> Option<String> {
+    if input.len() > MAX_PASTE_BYTES {
+        return None;
+    }
     let trimmed = input.trim();
     if trimmed.is_empty() {
         return None;
@@ -211,13 +217,21 @@ fn commas_are_grouping(text: &str) -> bool {
         if !chunk.contains(',') {
             continue;
         }
-        let parts: Vec<&str> = chunk.split(',').collect();
-        if parts.len() < 3 {
+        let mut parts = chunk.split(',');
+        let Some(first) = parts.next() else {
+            continue;
+        };
+        if first.is_empty() || first.len() > 3 {
             return false;
         }
-        let first_ok = !parts[0].is_empty() && parts[0].len() <= 3;
-        let rest_ok = parts[1..].iter().all(|part| part.len() == 3);
-        if !first_ok || !rest_ok {
+        let mut rest_count = 0_usize;
+        for part in parts {
+            if part.len() != 3 {
+                return false;
+            }
+            rest_count += 1;
+        }
+        if rest_count < 2 {
             return false;
         }
         saw_group = true;

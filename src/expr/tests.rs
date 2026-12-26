@@ -124,3 +124,11 @@ fn paste_sanitizer_accepts_unicode_and_commas_and_rejects_prose() {
     assert_eq!(sanitize_paste(""), None);
     assert_eq!(sanitize_paste("1 / 0"), None);
 }
+
+#[test]
+fn paste_sanitizer_rejects_oversized_payloads() {
+    let huge_spaces = format!("{}1+1", " ".repeat(5_000));
+    assert_eq!(sanitize_paste(&huge_spaces), None);
+    let huge_commas = format!("{}000", "1,".repeat(3_000));
+    assert_eq!(sanitize_paste(&huge_commas), None);
+}
