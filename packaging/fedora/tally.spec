@@ -95,6 +95,6 @@ test -x %{buildroot}%{_bindir}/tally
 %{_datadir}/icons/hicolor/symbolic/apps/%{app_id}-symbolic.svg
 
 %changelog
-* Fri Dec 25 2026 sachesi <xsachesi@pm.me> - 0.1.0-1
+* Sat Dec 26 2026 sachesi <xsachesi@pm.me> - 0.1.0-1
 - Initial Fedora package for Tally under org.hexmoss.Tally
-- Build with cargo-rpm-macros against meridian-toolkit and meridian-i18n 0.8.3
+- Build with cargo-rpm-macros against meridian-toolkit and meridian-i18n 0.9.0
