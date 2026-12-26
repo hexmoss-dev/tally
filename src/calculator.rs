@@ -372,11 +372,15 @@ impl Calculator {
     }
 
     fn toggle_trailing_sign(&mut self) -> bool {
-        let target = if self.expression.ends_with(')') {
-            matching_open_paren(&self.expression)
+        let base = self.expression.trim_end_matches('%');
+        if base.is_empty() {
+            return false;
+        }
+        let target = if base.ends_with(')') {
+            matching_open_paren(base)
         } else {
-            let start = trailing_entry_start(&self.expression);
-            (start < self.expression.len()).then_some(start)
+            let start = trailing_number_start(base);
+            (start < base.len()).then_some(start)
         };
         let Some(index) = target else {
             return false;

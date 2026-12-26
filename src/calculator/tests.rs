@@ -170,3 +170,32 @@ fn paste_handles_valid_empty_and_invalid_input() {
     assert!(calc.evaluate());
     assert_eq!(calc.primary_display(), "14.5");
 }
+
+#[test]
+fn toggle_sign_on_parenthesized_percentage_stays_valid() {
+    let mut calc = Calculator::default();
+    assert!(calc.input_open_paren());
+    type_digits(&mut calc, "1");
+    assert!(calc.input_operator(BinOp::Add));
+    type_digits(&mut calc, "2");
+    assert!(calc.input_close_paren());
+    assert!(calc.input_percent());
+    assert!(calc.toggle_sign());
+    assert_eq!(calc.primary_display(), "\u{2212}(1 + 2)%");
+    assert!(calc.evaluate());
+    assert_eq!(calc.primary_display(), "\u{2212}0.03");
+
+    assert!(calc.all_clear());
+    type_digits(&mut calc, "5");
+    assert!(calc.input_operator(BinOp::Add));
+    assert!(calc.input_open_paren());
+    type_digits(&mut calc, "1");
+    assert!(calc.input_operator(BinOp::Add));
+    type_digits(&mut calc, "2");
+    assert!(calc.input_close_paren());
+    assert!(calc.input_percent());
+    assert!(calc.toggle_sign());
+    assert_eq!(calc.primary_display(), "5 \u{2212} (1 + 2)%");
+    assert!(calc.toggle_sign());
+    assert_eq!(calc.primary_display(), "5 + (1 + 2)%");
+}
