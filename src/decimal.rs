@@ -454,6 +454,13 @@ fn round_for_display(mut abs: u128, mut exp: i32) -> (u128, i32) {
         abs = round_half_even_div(abs, POW10[excess], false);
         exp += i32::from(excess as u8);
     }
+    if abs != 0 {
+        let magnitude = exp + i32::from(digit_count(abs) as u8) - 1;
+        if magnitude > MAX_MAGNITUDE {
+            abs = max_display;
+            exp = MAX_MAGNITUDE - i32::from(DISPLAY_PRECISION as u8 - 1);
+        }
+    }
     while abs != 0 && abs.is_multiple_of(10) {
         abs /= 10;
         exp += 1;

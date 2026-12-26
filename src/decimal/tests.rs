@@ -138,3 +138,14 @@ fn rejects_invalid_decimal_strings() {
         );
     }
 }
+
+#[test]
+fn display_rounding_near_max_magnitude_round_trips() {
+    let near_max = dec("9.9999999999999996e300");
+    let formatted = near_max.format_ascii();
+    assert_eq!(formatted, "9.999999999999999e300");
+    assert!(
+        Decimal::from_str(&formatted).is_ok(),
+        "formatted {formatted:?} must round-trip through Decimal::from_str"
+    );
+}
