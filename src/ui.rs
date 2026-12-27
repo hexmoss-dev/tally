@@ -17,7 +17,7 @@ const SECTION_SPACING: f32 = 12.0;
 pub(crate) fn calculator_page(app: &Tally) -> View<Message> {
     let content = col![
         display::readout_card(&app.calculator, app.display_revision),
-        keypad::keypad_section(),
+        keypad::keypad_section(app),
     ]
     .spacing(SECTION_SPACING)
     .padding(Insets {
@@ -33,5 +33,5 @@ pub(crate) fn calculator_page(app: &Tally) -> View<Message> {
 }
 
 pub(crate) fn history_panel(app: &Tally) -> View<Message> {
-    history::panel(&app.calculator)
+    history::panel(app)
 }

@@ -8,12 +8,12 @@ mod i18n;
 mod ui;
 mod view;
 
-use std::{cell::Cell, process::ExitCode};
+use std::{cell::Cell, process::ExitCode, rc::Rc};
 
 use meridian_toolkit::prelude::*;
 
 use crate::{
-    calculator::{Calculator, PasteOutcome},
+    calculator::{Calculator, HistoryEntry, PasteOutcome},
     expr::BinOp,
 };
 
@@ -83,6 +83,12 @@ pub(crate) struct Tally {
     pub(crate) history_open: bool,
     pub(crate) info_floating: Cell<bool>,
     pub(crate) display_revision: u64,
+    pub(crate) history_revision: u64,
+    pub(crate) history_snapshot: Rc<[HistoryEntry]>,
+    #[cfg(test)]
+    pub(crate) keypad_builds: Rc<Cell<usize>>,
+    #[cfg(test)]
+    pub(crate) history_builds: Rc<Cell<usize>>,
 }
 
 impl Tally {
@@ -93,6 +99,12 @@ impl Tally {
             history_open: false,
             info_floating: Cell::new(false),
             display_revision: 0,
+            history_revision: 0,
+            history_snapshot: Rc::from([]),
+            #[cfg(test)]
+            keypad_builds: Rc::new(Cell::new(0)),
+            #[cfg(test)]
+            history_builds: Rc::new(Cell::new(0)),
         }
     }
 
@@ -108,7 +120,14 @@ impl Tally {
             Message::Backspace => self.edit(Calculator::backspace),
             Message::ClearEntry => self.edit(Calculator::clear_entry),
             Message::AllClear => self.edit(Calculator::all_clear),
-            Message::Evaluate => self.edit(Calculator::evaluate),
+            Message::Evaluate => {
+                let before = self.history_stamp();
+                let changed = self.edit(Calculator::evaluate);
+                if self.history_stamp() != before {
+                    self.sync_history_snapshot();
+                }
+                changed
+            }
             other => self.apply_action(other),
         }
     }
@@ -141,6 +160,7 @@ impl Tally {
                 if !self.calculator.clear_history() {
                     return false;
                 }
+                self.sync_history_snapshot();
                 self.sender.toast_action(
                     tr!("toast-history-cleared"),
                     tr!("action-undo"),
@@ -148,9 +168,29 @@ impl Tally {
                 );
                 true
             }
-            Message::UndoClearHistory => self.calculator.undo_clear_history(),
+            Message::UndoClearHistory => {
+                if !self.calculator.undo_clear_history() {
+                    return false;
+                }
+                self.sync_history_snapshot();
+                true
+            }
             _ => false,
         }
+    }
+
+    fn history_stamp(&self) -> (usize, Option<u64>, Option<u64>) {
+        let entries = self.calculator.history();
+        (
+            entries.len(),
+            entries.first().map(|entry| entry.id),
+            entries.last().map(|entry| entry.id),
+        )
+    }
+
+    fn sync_history_snapshot(&mut self) {
+        self.history_revision = self.history_revision.wrapping_add(1);
+        self.history_snapshot = Rc::from(self.calculator.history());
     }
 
     fn apply_paste(&mut self, text: Option<&str>) -> bool {

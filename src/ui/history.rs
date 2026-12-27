@@ -1,13 +1,13 @@
 //! Calculation history sidebar: heading with pluralized count, clear action,
 //! clickable click-to-reuse entries, and empty state.
 
+#[cfg(test)]
+use std::cell::Cell;
+use std::rc::Rc;
+
 use meridian_toolkit::{paint, prelude::*, style};
 
-use crate::{
-    Message,
-    calculator::{Calculator, HistoryEntry},
-    tr,
-};
+use crate::{Message, Tally, calculator::HistoryEntry, tr};
 
 const HEADER_PADDING: Insets = Insets {
     top: 12.0,
@@ -22,8 +22,33 @@ const LIST_MARGIN: Insets = Insets {
     left: 12.0,
 };
 
-pub(crate) fn panel(calculator: &Calculator) -> View<Message> {
-    let entries = calculator.history();
+struct HistoryMemoKey {
+    revision: u64,
+    entries: Rc<[HistoryEntry]>,
+    #[cfg(test)]
+    builds: Rc<Cell<usize>>,
+}
+
+impl PartialEq for HistoryMemoKey {
+    fn eq(&self, other: &Self) -> bool {
+        self.revision == other.revision
+    }
+}
+
+pub(crate) fn panel(app: &Tally) -> View<Message> {
+    let key = HistoryMemoKey {
+        revision: app.history_revision,
+        entries: Rc::clone(&app.history_snapshot),
+        #[cfg(test)]
+        builds: Rc::clone(&app.history_builds),
+    };
+    memo(key, build_panel)
+}
+
+fn build_panel(key: &HistoryMemoKey) -> View<Message> {
+    #[cfg(test)]
+    key.builds.set(key.builds.get() + 1);
+    let entries = key.entries.as_ref();
     let body: View<Message> = if entries.is_empty() {
         empty_state(
             "accessories-calculator-symbolic",
