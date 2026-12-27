@@ -270,3 +270,82 @@ fn noop_messages_leave_display_revision_unchanged() {
     app.send(Message::Operator(BinOp::Add));
     assert_eq!(app.with(|tally| tally.display_revision), rev);
 }
+
+#[test]
+fn keypad_and_history_panel_stay_memoized_across_typing_and_rebuild_on_history_changes() {
+    let mut app = wide_driver();
+    for step in 1..=5_u8 {
+        app.send(Message::Digit((b'0' + step) as char));
+        app.send(Message::Operator(BinOp::Add));
+        app.send(Message::Digit('1'));
+        app.send(Message::Evaluate);
+    }
+
+    assert_eq!(app.with(|tally| tally.keypad_builds.get()), 1);
+    let history_builds_before = app.with(|tally| tally.history_builds.get());
+    let history_rev_before = app.with(|tally| tally.history_revision);
+    assert_eq!(history_rev_before, 5);
+
+    for message in [
+        Message::Digit('9'),
+        Message::Digit('8'),
+        Message::Operator(BinOp::Mul),
+        Message::Digit('7'),
+        Message::Decimal,
+        Message::Digit('5'),
+        Message::Backspace,
+        Message::ToggleSign,
+        Message::Percent,
+    ] {
+        app.send(message);
+    }
+
+    assert_eq!(
+        app.with(|tally| tally.keypad_builds.get()),
+        1,
+        "keypad subtree must not rebuild across typing"
+    );
+    assert_eq!(
+        app.with(|tally| tally.history_builds.get()),
+        history_builds_before,
+        "closed history panel must not rebuild across expression keystrokes"
+    );
+    assert_eq!(app.with(|tally| tally.history_revision), history_rev_before);
+
+    app.send(Message::ToggleHistory);
+    let builds_open = app.with(|tally| tally.history_builds.get());
+    for message in [
+        Message::Digit('4'),
+        Message::Operator(BinOp::Sub),
+        Message::Digit('2'),
+        Message::Backspace,
+    ] {
+        app.send(message);
+    }
+    assert_eq!(
+        app.with(|tally| tally.history_builds.get()),
+        builds_open,
+        "open history panel must not rebuild across expression keystrokes"
+    );
+
+    app.send(Message::ClearHistory);
+    assert_eq!(
+        app.with(|tally| tally.history_revision),
+        history_rev_before + 1
+    );
+    assert_eq!(
+        app.with(|tally| tally.history_builds.get()),
+        builds_open + 1
+    );
+
+    app.send(Message::UndoClearHistory);
+    assert_eq!(
+        app.with(|tally| tally.history_revision),
+        history_rev_before + 2
+    );
+    assert_eq!(
+        app.with(|tally| tally.history_builds.get()),
+        builds_open + 2
+    );
+    assert_eq!(app.with(|tally| tally.keypad_builds.get()), 1);
+}

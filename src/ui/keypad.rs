@@ -1,9 +1,12 @@
 //! Tactile calculator keypad: compact top utility bar and homogeneous 4x5
 //! grid with four tonal tiers (digit, utility, operator, equals).
 
+#[cfg(test)]
+use std::{cell::Cell, rc::Rc};
+
 use meridian_toolkit::{paint, prelude::*, style};
 
-use crate::{Message, expr::BinOp, tr};
+use crate::{Message, Tally, expr::BinOp, tr};
 
 const KEY_SPACING: f32 = 8.0;
 const UTILITY_ROW_HEIGHT: f32 = 36.0;
@@ -48,7 +51,32 @@ enum KeyTone {
     Equals,
 }
 
-pub(crate) fn keypad_section() -> View<Message> {
+struct KeypadMemoKey {
+    #[cfg(test)]
+    builds: Rc<Cell<usize>>,
+}
+
+impl PartialEq for KeypadMemoKey {
+    fn eq(&self, _other: &Self) -> bool {
+        true
+    }
+}
+
+pub(crate) fn keypad_section(app: &Tally) -> View<Message> {
+    #[cfg(not(test))]
+    let _ = app;
+    let key = KeypadMemoKey {
+        #[cfg(test)]
+        builds: Rc::clone(&app.keypad_builds),
+    };
+    memo(key, build_keypad_section)
+}
+
+fn build_keypad_section(key: &KeypadMemoKey) -> View<Message> {
+    #[cfg(not(test))]
+    let _ = key;
+    #[cfg(test)]
+    key.builds.set(key.builds.get() + 1);
     col![top_utility_row(), main_keypad_grid()]
         .spacing(KEY_SPACING)
         .expand()
