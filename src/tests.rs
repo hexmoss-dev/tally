@@ -2,22 +2,10 @@
 
 use meridian_toolkit::testing::AppDriver;
 
-use crate::{DEFAULT_WINDOW_SIZE, Message, Tally, expr::BinOp};
+use crate::{Message, Tally, WINDOW_SIZE, expr::BinOp};
 
 fn compact_driver() -> AppDriver<Tally> {
-    AppDriver::with_size(
-        DEFAULT_WINDOW_SIZE.0 as f32,
-        DEFAULT_WINDOW_SIZE.1 as f32,
-        Tally::new,
-    )
-}
-
-fn narrow_driver() -> AppDriver<Tally> {
-    AppDriver::with_size(360.0, 640.0, Tally::new)
-}
-
-fn wide_driver() -> AppDriver<Tally> {
-    AppDriver::with_size(800.0, 600.0, Tally::new)
+    AppDriver::with_size(WINDOW_SIZE.0 as f32, WINDOW_SIZE.1 as f32, Tally::new)
 }
 
 #[test]
@@ -190,66 +178,94 @@ fn clipboard_copy_and_paste_including_invalid_paste_toast() {
 }
 
 #[test]
-fn history_sidebar_reuse_and_undoable_clear_on_wide_and_narrow_windows() {
-    let mut wide = wide_driver();
-    wide.shortcut("6");
-    wide.shortcut("asterisk");
-    wide.shortcut("7");
-    wide.shortcut("Return");
-    assert_eq!(wide.value_of("Expression").as_deref(), Some("42"));
+fn window_size_clamps_to_fixed_dimensions() {
+    assert_eq!(WINDOW_SIZE, (340, 520));
+    let mut app = compact_driver();
+    let expected = (WINDOW_SIZE.0 as f32, WINDOW_SIZE.1 as f32);
+    assert_eq!(app.window_size(), Some(expected));
 
-    wide.shortcut("F8");
-    assert!(wide.with(|app| app.history_open));
-    assert!(wide.shows("1 calculation"));
+    app.sender().resize(800, 600);
+    app.settle();
+    assert_eq!(app.window_size(), Some(expected));
 
-    wide.press("All Clear");
-    wide.press("Reuse 42 from 6 \u{00D7} 7");
-    assert_eq!(wide.value_of("Expression").as_deref(), Some("42"));
-    assert!(wide.with(|app| app.history_open));
+    app.sender().resize(200, 200);
+    app.settle();
+    assert_eq!(app.window_size(), Some(expected));
 
-    wide.press("Clear History");
-    assert!(wide.shows("History cleared"));
-    assert!(wide.shows("No History Yet"));
-    wide.press("Undo");
-    assert!(wide.shows("1 calculation"));
+    let display = app
+        .drawn_background_of_key("display-card")
+        .expect("display card background");
+    assert!(
+        display.rect.x >= 0.0
+            && display.rect.x + display.rect.width <= expected.0 + 0.5
+            && display.rect.y + display.rect.height <= expected.1 + 0.5,
+        "display card {:?} overflowed fixed {}x{} window",
+        display.rect,
+        WINDOW_SIZE.0,
+        WINDOW_SIZE.1
+    );
+}
 
-    let mut narrow = narrow_driver();
-    narrow.shortcut("8");
-    narrow.shortcut("plus");
-    narrow.shortcut("2");
-    narrow.shortcut("Return");
-    narrow.press("Show History");
-    assert!(narrow.with(|app| app.history_open));
+#[test]
+fn history_drawer_reuse_escape_and_undoable_clear_at_fixed_window_size() {
+    let mut app = compact_driver();
+    app.shortcut("6");
+    app.shortcut("asterisk");
+    app.shortcut("7");
+    app.shortcut("Return");
+    assert_eq!(app.value_of("Expression").as_deref(), Some("42"));
 
-    narrow.press("Reuse 10 from 8 + 2");
-    assert_eq!(narrow.value_of("Expression").as_deref(), Some("10"));
-    assert!(!narrow.with(|app| app.history_open));
+    app.shortcut("F8");
+    assert!(app.with(|tally| tally.history_open && tally.info_floating.get()));
+    assert!(app.shows("1 calculation"));
 
-    narrow.shortcut("plus");
-    narrow.shortcut("5");
-    narrow.press("Show History");
-    assert!(narrow.with(|app| app.history_open));
-    narrow.shortcut("Escape");
-    assert!(!narrow.with(|app| app.history_open));
-    assert_eq!(narrow.value_of("Expression").as_deref(), Some("10 + 5"));
+    // Clearing inside the floating drawer closes it so the undo toast is unobstructed.
+    app.press("Clear History");
+    assert!(!app.with(|tally| tally.history_open));
+    assert!(app.shows("History cleared"));
+    app.press("Undo");
+
+    app.press("All Clear");
+    assert_eq!(app.value_of("Expression").as_deref(), Some("0"));
+    app.shortcut("F8");
+    assert!(app.shows("1 calculation"));
+    app.press("Reuse 42 from 6 \u{00D7} 7");
+    assert_eq!(app.value_of("Expression").as_deref(), Some("42"));
+    assert!(!app.with(|tally| tally.history_open));
+
+    app.shortcut("plus");
+    app.shortcut("5");
+    app.press("Show History");
+    assert!(app.with(|tally| tally.history_open && tally.info_floating.get()));
+    app.shortcut("Escape");
+    assert!(!app.with(|tally| tally.history_open));
+    assert_eq!(app.value_of("Expression").as_deref(), Some("42 + 5"));
+
+    app.send(Message::ClearHistory);
+    app.shortcut("F8");
+    assert!(app.shows("No History Yet"));
 }
 
 #[test]
 fn history_card_hugs_entries_instead_of_stretching_to_panel_height() {
-    let mut wide = wide_driver();
-    wide.shortcut("6");
-    wide.shortcut("asterisk");
-    wide.shortcut("7");
-    wide.shortcut("Return");
-    wide.shortcut("F8");
+    let mut app = compact_driver();
+    app.shortcut("6");
+    app.shortcut("asterisk");
+    app.shortcut("7");
+    app.shortcut("Return");
+    app.shortcut("F8");
 
-    let card = wide
+    let card = app
         .drawn_background_of_key("history-list")
         .expect("history card background");
     assert!(
-        card.rect.height < 140.0,
-        "single-entry history card should hug its row, got height {}",
-        card.rect.height
+        card.rect.x >= 0.0
+            && card.rect.width > 0.0
+            && card.rect.x + card.rect.width <= WINDOW_SIZE.0 as f32 + 0.5
+            && card.rect.height < 140.0,
+        "single-entry history card {:?} should hug its row within {}px width",
+        card.rect,
+        WINDOW_SIZE.0
     );
 }
 
@@ -273,7 +289,7 @@ fn noop_messages_leave_display_revision_unchanged() {
 
 #[test]
 fn keypad_and_history_panel_stay_memoized_across_typing_and_rebuild_on_history_changes() {
-    let mut app = wide_driver();
+    let mut app = compact_driver();
     for step in 1..=5_u8 {
         app.send(Message::Digit((b'0' + step) as char));
         app.send(Message::Operator(BinOp::Add));

@@ -1,11 +1,11 @@
-//! Main window body, toolbar actions, menu, history sidebar wiring, and
+//! Main window body, toolbar actions, menu, history drawer wiring, and
 //! keyboard/numpad dispatch.
 
 use std::sync::OnceLock;
 
 use meridian_toolkit::prelude::*;
 
-use crate::{Message, Tally, expr::BinOp, tr, ui};
+use crate::{Message, Tally, WINDOW_SIZE, expr::BinOp, tr, ui};
 
 const HISTORY_MIN_WIDTH: f32 = 240.0;
 const HISTORY_MAX_WIDTH: f32 = 300.0;
@@ -41,6 +41,8 @@ impl App for Tally {
 
         Body::page(page)
             .window_title(tr!("app-title"))
+            .window_min_size(WINDOW_SIZE.0, WINDOW_SIZE.1)
+            .window_max_size(WINDOW_SIZE.0, WINDOW_SIZE.1)
             .menu(self.menu())
             .info(ui::history_panel(self))
             .info_open(self.history_open, Message::ToggleHistory)
@@ -69,7 +71,7 @@ impl Tally {
 }
 
 /// Evaluates on Enter even when a keypad button holds focus from clicking,
-/// while leaving toolbar buttons and docked history rows free to activate on Enter.
+/// while leaving toolbar buttons and history drawer rows free to activate on Enter.
 fn handle_page_key(keystroke: &Keystroke) -> Option<Message> {
     if !keystroke.pressed || has_command_modifier(keystroke) {
         return None;

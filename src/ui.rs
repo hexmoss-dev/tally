@@ -1,4 +1,4 @@
-//! Calculator page layout and history sidebar entry points.
+//! Calculator page layout and history drawer entry points.
 
 mod display;
 mod history;

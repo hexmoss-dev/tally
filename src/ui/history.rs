@@ -1,4 +1,4 @@
-//! Calculation history sidebar: heading with pluralized count, clear action,
+//! Calculation history drawer: heading with pluralized count, clear action,
 //! clickable click-to-reuse entries, and empty state.
 
 #[cfg(test)]
