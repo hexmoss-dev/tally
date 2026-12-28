@@ -23,9 +23,9 @@
       <li>Live expression preview while typing and chaining operations on the previous result</li>
       <li xml:lang="ru">Предварительный результат во время ввода и продолжение вычислений с предыдущим результатом</li>
       <li xml:lang="uk">Попередній результат під час введення та продовження обчислень із попереднім результатом</li>
-      <li>Toggleable calculation history sidebar with click-to-reuse and undoable clear</li>
-      <li xml:lang="ru">Скрываемая боковая панель истории вычислений с повторным использованием результатов и отменой очистки</li>
-      <li xml:lang="uk">Бічна панель історії обчислень із повторним використанням результатів і скасуванням очищення</li>
+      <li>Toggleable calculation history drawer with click-to-reuse and undoable clear</li>
+      <li xml:lang="ru">Выдвижная панель истории вычислений с повторным использованием результатов и отменой очистки</li>
+      <li xml:lang="uk">Висувна панель історії обчислень із повторним використанням результатів і скасуванням очищення</li>
       <li>Full keyboard, numpad, and clipboard copy and paste support</li>
       <li xml:lang="ru">Полная поддержка клавиатуры, цифровой панели, копирования и вставки через буфер обмена</li>
       <li xml:lang="uk">Повна підтримка клавіатури, цифрового блоку, копіювання та вставлення через буфер обміну</li>

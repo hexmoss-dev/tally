@@ -18,8 +18,7 @@ use crate::{
 };
 
 pub(crate) const ID: &str = "org.hexmoss.Tally";
-pub(crate) const DEFAULT_WINDOW_SIZE: (u32, u32) = (380, 580);
-pub(crate) const MIN_WINDOW_SIZE: (u32, u32) = (340, 520);
+pub(crate) const WINDOW_SIZE: (u32, u32) = (340, 520);
 
 fn main() -> ExitCode {
     tracing_subscriber::fmt()
@@ -49,8 +48,10 @@ fn main() -> ExitCode {
 
     Program::new(ID)
         .name(tr!("app-title"))
-        .size(DEFAULT_WINDOW_SIZE.0, DEFAULT_WINDOW_SIZE.1)
-        .min_size(MIN_WINDOW_SIZE.0, MIN_WINDOW_SIZE.1)
+        .size(WINDOW_SIZE.0, WINDOW_SIZE.1)
+        .min_size(WINDOW_SIZE.0, WINDOW_SIZE.1)
+        .max_size(WINDOW_SIZE.0, WINDOW_SIZE.1)
+        .resizable(false)
         .about(about)
         .run(Tally::new)
 }
@@ -161,6 +162,9 @@ impl Tally {
                     return false;
                 }
                 self.sync_history_snapshot();
+                if self.history_open && self.info_floating.get() {
+                    self.history_open = false;
+                }
                 self.sender.toast_action(
                     tr!("toast-history-cleared"),
                     tr!("action-undo"),

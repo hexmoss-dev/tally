@@ -20,7 +20,7 @@ Type an expression on the keyboard or press keys on the keypad:
 
 ## Calculation history
 
-Press `F8`, press the History button on the toolbar, or choose Show History from the window menu to open the history panel. In wide windows it docks beside the calculator; in compact windows it slides over as a drawer.
+Press `F8`, press the History button on the toolbar, or choose Show History from the window menu to slide the history drawer over the calculator.
 
 - Click any past entry to reuse its result in the current expression (replacing a blank or evaluated display, or inserting after an operator or opening parenthesis).
 - Clear History removes all saved entries for the session and shows a toast with an Undo button to restore them.
