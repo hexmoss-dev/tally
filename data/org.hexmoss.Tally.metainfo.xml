@@ -57,6 +57,13 @@
     <control>touch</control>
   </supports>
   <releases>
+    <release version="0.1.1" date="2026-12-29">
+      <description>
+        <p>Calculator locks its window to a compact 340x520 size, dismisses the history drawer when Clear History runs so the undo toast stays visible, negates parenthesized percentages cleanly, rejects oversized clipboard pastes, keeps rounded results near the magnitude limit valid for chaining and history reuse, and builds against meridian-toolkit and meridian-i18n 0.10.0.</p>
+        <p xml:lang="ru">Калькулятор фиксирует компактный размер окна 340x520, закрывает выдвижную панель истории при очистке, чтобы уведомление об отмене оставалось видимым, корректно меняет знак у процентов в скобках, отклоняет слишком длинные вставки из буфера обмена, сохраняет корректность округлённых значений у предела диапазона при повторном использовании и собирается с meridian-toolkit и meridian-i18n 0.10.0.</p>
+        <p xml:lang="uk">Калькулятор фіксує компактний розмір вікна 340x520, закриває висувну панель історії під час очищення, щоб сповіщення про скасування залишалося видимим, коректно змінює знак для відсотків у дужках, відхиляє надто довгі вставлення з буфера обміну, зберігає коректність округлених значень біля межі діапазону під час повторного використання та збирається з meridian-toolkit і meridian-i18n 0.10.0.</p>
+      </description>
+    </release>
     <release version="0.1.0" date="2026-12-26">
       <description>
         <p>First standalone release of Calculator with exact base-10 arithmetic, parentheses, percentages, live preview, keyboard and clipboard support, calculation history, and English, Russian, and Ukrainian localization.</p>
