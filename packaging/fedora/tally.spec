@@ -4,7 +4,7 @@
 
 Name:           tally
 # The release workflow and Copr set Version to the tag they build.
-Version:        0.1.0
+Version:        0.1.1
 Release:        1%{?dist}
 Summary:        Do arithmetic
 
@@ -95,6 +95,11 @@ test -x %{buildroot}%{_bindir}/tally
 %{_datadir}/icons/hicolor/symbolic/apps/%{app_id}-symbolic.svg
 
 %changelog
+* Tue Dec 29 2026 sachesi <xsachesi@pm.me> - 0.1.1-1
+- Clamp window size to fixed 340x520 dimensions and dismiss history drawer on Clear History
+- Handle parenthesized percentage sign toggling, bound clipboard paste length, and clamp display rounding
+- Build against meridian-toolkit and meridian-i18n 0.10.0
+
 * Sat Dec 26 2026 sachesi <xsachesi@pm.me> - 0.1.0-1
 - Initial Fedora package for Tally under org.hexmoss.Tally
 - Build with cargo-rpm-macros against meridian-toolkit and meridian-i18n 0.9.0
