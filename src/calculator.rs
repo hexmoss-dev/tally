@@ -73,6 +73,13 @@ impl Calculator {
         !self.history.is_empty()
     }
 
+    pub(crate) const fn can_clear(&self) -> bool {
+        !self.expression.is_empty()
+            || self.evaluated_expression.is_some()
+            || self.result.is_some()
+            || self.error.is_some()
+    }
+
     pub(crate) fn copy_value(&self) -> String {
         if let Some(res) = self.result {
             return res.format_ascii();
@@ -246,11 +253,7 @@ impl Calculator {
     }
 
     pub(crate) fn all_clear(&mut self) -> bool {
-        let dirty = !self.expression.is_empty()
-            || self.evaluated_expression.is_some()
-            || self.result.is_some()
-            || self.error.is_some();
-        if !dirty {
+        if !self.can_clear() {
             return false;
         }
         self.reset_active();

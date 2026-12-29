@@ -5,6 +5,7 @@ mod calculator;
 mod decimal;
 mod expr;
 mod i18n;
+mod menu_bar;
 mod ui;
 mod view;
 
@@ -20,6 +21,25 @@ use crate::{
 pub(crate) const ID: &str = "org.hexmoss.Tally";
 pub(crate) const WINDOW_SIZE: (u32, u32) = (340, 520);
 
+pub(crate) fn about() -> About {
+    let translators = tr!("translator-credits");
+    let translators = if translators == "translator-credits" {
+        String::new()
+    } else {
+        translators
+    };
+    About::default()
+        .icon(ID)
+        .name(tr!("app-title"))
+        .version(env!("CARGO_PKG_VERSION"))
+        .website("https://github.com/hexmoss-dev/tally")
+        .issues("https://github.com/hexmoss-dev/tally/issues")
+        .license("GPL-3.0-or-later")
+        .copyright("© sachesi")
+        .comments(tr!("about-summary"))
+        .translators(translators)
+}
+
 fn main() -> ExitCode {
     tracing_subscriber::fmt()
         .with_env_filter(
@@ -30,29 +50,13 @@ fn main() -> ExitCode {
         .with_writer(std::io::stderr)
         .init();
 
-    let translators = tr!("translator-credits");
-    let translators = if translators == "translator-credits" {
-        String::new()
-    } else {
-        translators
-    };
-    let about = About::default()
-        .icon(ID)
-        .version(env!("CARGO_PKG_VERSION"))
-        .website("https://github.com/hexmoss-dev/tally")
-        .issues("https://github.com/hexmoss-dev/tally/issues")
-        .license("GPL-3.0-or-later")
-        .copyright("© sachesi")
-        .comments(tr!("about-summary"))
-        .translators(translators);
-
     Program::new(ID)
         .name(tr!("app-title"))
         .size(WINDOW_SIZE.0, WINDOW_SIZE.1)
         .min_size(WINDOW_SIZE.0, WINDOW_SIZE.1)
         .max_size(WINDOW_SIZE.0, WINDOW_SIZE.1)
         .resizable(false)
-        .about(about)
+        .about(about())
         .run(Tally::new)
 }
 
