@@ -5,7 +5,7 @@ use std::sync::OnceLock;
 
 use meridian_toolkit::prelude::*;
 
-use crate::{Message, Tally, WINDOW_SIZE, expr::BinOp, tr, ui};
+use crate::{Message, Tally, WINDOW_SIZE, expr::BinOp, menu_bar, tr, ui};
 
 const HISTORY_MIN_WIDTH: f32 = 240.0;
 const HISTORY_MAX_WIDTH: f32 = 300.0;
@@ -43,7 +43,8 @@ impl App for Tally {
             .window_title(tr!("app-title"))
             .window_min_size(WINDOW_SIZE.0, WINDOW_SIZE.1)
             .window_max_size(WINDOW_SIZE.0, WINDOW_SIZE.1)
-            .menu(self.menu())
+            .menu(menu_bar::toolbar_menu(self))
+            .menu_bar(menu_bar::build(self))
             .info(ui::history_panel(self))
             .info_open(self.history_open, Message::ToggleHistory)
             .info_label(history_label)
@@ -52,21 +53,6 @@ impl App for Tally {
             .shortcut("<Control>c", Message::CopyResult)
             .shortcut("<Control>v", Message::RequestPaste)
             .on_key(handle_window_key)
-    }
-}
-
-impl Tally {
-    fn menu(&self) -> Vec<Vec<MenuItem<Message>>> {
-        let clipboard = vec![
-            MenuItem::new(tr!("action-copy"), Message::CopyResult),
-            MenuItem::new(tr!("action-paste"), Message::RequestPaste),
-        ];
-        if !self.calculator.has_history() {
-            return vec![clipboard];
-        }
-        let history =
-            vec![MenuItem::new(tr!("action-clear-history"), Message::ClearHistory).destructive()];
-        vec![clipboard, history]
     }
 }
 

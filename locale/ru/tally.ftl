@@ -5,6 +5,9 @@ about-summary = Вычисления
 
 app-title = Калькулятор
 
+menu-edit = Правка
+menu-view = Вид
+
 action-copy = Копировать результат
 action-paste = Вставить
 action-show-history = Показать историю

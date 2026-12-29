@@ -5,6 +5,9 @@ about-summary = Do arithmetic
 
 app-title = Calculator
 
+menu-edit = Edit
+menu-view = View
+
 action-copy = Copy Result
 action-paste = Paste
 action-show-history = Show History
