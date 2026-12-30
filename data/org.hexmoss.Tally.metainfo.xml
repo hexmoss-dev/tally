@@ -57,6 +57,13 @@
     <control>touch</control>
   </supports>
   <releases>
+    <release version="0.2.0" date="2026-12-30">
+      <description>
+        <p>Calculator publishes Edit and View menus through the desktop global menu bar and folds them into the window menu when no global menu host is active, keeps Paste and Clear History as compact quick actions in the window menu, and builds against meridian-toolkit and meridian-i18n 0.11.0.</p>
+        <p xml:lang="ru">Калькулятор публикует меню «Правка» и «Вид» в глобальной строке меню рабочего стола и сворачивает их в меню окна при отсутствии глобальной панели меню, оставляет «Вставить» и «Очистить историю» быстрыми действиями в меню окна и собирается с meridian-toolkit и meridian-i18n 0.11.0.</p>
+        <p xml:lang="uk">Калькулятор публікує меню «Редагування» та «Вигляд» у глобальній панелі меню робочого столу й згортає їх у меню вікна за відсутності глобальної панелі меню, залишає «Вставити» та «Очистити історію» швидкими діями в меню вікна й збирається з meridian-toolkit та meridian-i18n 0.11.0.</p>
+      </description>
+    </release>
     <release version="0.1.1" date="2026-12-29">
       <description>
         <p>Calculator locks its window to a compact 340x520 size, dismisses the history drawer when Clear History runs so the undo toast stays visible, negates parenthesized percentages cleanly, rejects oversized clipboard pastes, keeps rounded results near the magnitude limit valid for chaining and history reuse, and builds against meridian-toolkit and meridian-i18n 0.10.0.</p>
