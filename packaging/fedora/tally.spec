@@ -4,7 +4,7 @@
 
 Name:           tally
 # The release workflow and Copr set Version to the tag they build.
-Version:        0.2.0
+Version:        0.2.1
 Release:        1%{?dist}
 Summary:        Do arithmetic
 
@@ -95,6 +95,9 @@ test -x %{buildroot}%{_bindir}/tally
 %{_datadir}/icons/hicolor/symbolic/apps/%{app_id}-symbolic.svg
 
 %changelog
+* Wed Dec 30 2026 sachesi <xsachesi@pm.me> - 0.2.1-1
+- Build against meridian-toolkit and meridian-i18n 0.11.2
+
 * Wed Dec 30 2026 sachesi <xsachesi@pm.me> - 0.2.0-1
 - Publish Edit and View menus through the global menu bar and fold them into the window menu when inactive
 - Build against meridian-toolkit and meridian-i18n 0.11.0
