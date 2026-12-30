@@ -57,6 +57,13 @@
     <control>touch</control>
   </supports>
   <releases>
+    <release version="0.2.1" date="2026-12-30">
+      <description>
+        <p>Calculator builds against meridian-toolkit and meridian-i18n 0.11.2, pinning inline submenus in place and fading scrolled toolbar header bands smoothly.</p>
+        <p xml:lang="uk">Калькулятор збирається з meridian-toolkit та meridian-i18n 0.11.2, закріплюючи розташування вбудованих підменю та плавно перемикаючи прокручувану панель інструментів.</p>
+        <p xml:lang="ru">Калькулятор собирается с meridian-toolkit и meridian-i18n 0.11.2, закрепляя положение встроенных подменю и плавно переключая прокручиваемую панель инструментов.</p>
+      </description>
+    </release>
     <release version="0.2.0" date="2026-12-30">
       <description>
         <p>Calculator publishes Edit and View menus through the desktop global menu bar and folds them into the window menu when no global menu host is active, keeps Paste and Clear History as compact quick actions in the window menu, and builds against meridian-toolkit and meridian-i18n 0.11.0.</p>
