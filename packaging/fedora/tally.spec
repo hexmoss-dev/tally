@@ -4,7 +4,7 @@
 
 Name:           tally
 # The release workflow and Copr set Version to the tag they build.
-Version:        0.1.1
+Version:        0.2.0
 Release:        1%{?dist}
 Summary:        Do arithmetic
 
@@ -95,6 +95,10 @@ test -x %{buildroot}%{_bindir}/tally
 %{_datadir}/icons/hicolor/symbolic/apps/%{app_id}-symbolic.svg
 
 %changelog
+* Wed Dec 30 2026 sachesi <xsachesi@pm.me> - 0.2.0-1
+- Publish Edit and View menus through the global menu bar and fold them into the window menu when inactive
+- Build against meridian-toolkit and meridian-i18n 0.11.0
+
 * Tue Dec 29 2026 sachesi <xsachesi@pm.me> - 0.1.1-1
 - Clamp window size to fixed 340x520 dimensions and dismiss history drawer on Clear History
 - Handle parenthesized percentage sign toggling, bound clipboard paste length, and clamp display rounding
