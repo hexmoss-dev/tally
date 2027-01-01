@@ -3,7 +3,7 @@
 # pkgver and sha256sums are filled in by .github/workflows/aur.yml for each release.
 pkgname=meridian-tally
 _name=tally
-pkgver=0.2.1
+pkgver=0.2.2
 pkgrel=1
 pkgdesc='Desktop calculator with exact base-10 arithmetic'
 arch=('x86_64' 'aarch64')
