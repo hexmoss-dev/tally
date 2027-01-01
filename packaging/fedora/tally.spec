@@ -4,7 +4,7 @@
 
 Name:           tally
 # The release workflow and Copr set Version to the tag they build.
-Version:        0.2.1
+Version:        0.2.2
 Release:        1%{?dist}
 Summary:        Do arithmetic
 
@@ -95,6 +95,10 @@ test -x %{buildroot}%{_bindir}/tally
 %{_datadir}/icons/hicolor/symbolic/apps/%{app_id}-symbolic.svg
 
 %changelog
+* Fri Jan 01 2027 sachesi <xsachesi@pm.me> - 0.2.2-1
+- Build against meridian-toolkit and meridian-i18n 0.12.1
+- Add openSUSE OBS and Arch AUR packaging
+
 * Wed Dec 30 2026 sachesi <xsachesi@pm.me> - 0.2.1-1
 - Build against meridian-toolkit and meridian-i18n 0.11.2
 

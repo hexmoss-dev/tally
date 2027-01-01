@@ -2,7 +2,7 @@
 
 Name:           tally
 # OBS reads Version directly from this spec on main and numbers Release automatically.
-Version:        0.2.1
+Version:        0.2.2
 Release:        0
 Summary:        Do arithmetic
 
@@ -101,5 +101,9 @@ test -x %{buildroot}%{_bindir}/tally
 %{_datadir}/icons/hicolor/symbolic/apps/%{app_id}-symbolic.svg
 
 %changelog
+* Fri Jan 01 2027 sachesi <xsachesi@pm.me> - 0.2.2-0
+- Build against meridian-toolkit and meridian-i18n 0.12.1
+- Add openSUSE OBS and Arch AUR packaging
+
 * Thu Dec 31 2026 sachesi <xsachesi@pm.me> - 0.2.1-0
 - Package tally 0.2.1 for openSUSE OBS
