@@ -1,6 +1,5 @@
-//! Verifies catalog integrity across English, Russian, and Ukrainian Fluent
-//! files, source `tr!` call parity, and live plural resolution via
-//! `meridian-i18n`.
+//! Verifies catalog integrity across all shipped Fluent files, source `tr!`
+//! call parity, and live plural resolution via `meridian-i18n`.
 
 use std::{
     collections::{BTreeMap, BTreeSet},
@@ -72,14 +71,14 @@ fn translations_have_exact_key_and_variable_parity() {
         checked.insert(lang.to_string_lossy().into_owned());
     }
 
-    assert!(
-        checked.contains("ru"),
-        "expected Russian catalog in locale/ru/"
-    );
-    assert!(
-        checked.contains("uk"),
-        "expected Ukrainian catalog in locale/uk/"
-    );
+    for expected in [
+        "de", "es", "fr", "it", "ja", "ko", "pl", "pt-BR", "ru", "uk", "zh-CN",
+    ] {
+        assert!(
+            checked.contains(expected),
+            "expected {expected} catalog in locale/{expected}/"
+        );
+    }
     assert!(problems.is_empty(), "{}", problems.join("\n"));
 }
 
@@ -91,7 +90,20 @@ fn plural_resolution_via_meridian_i18n() {
     }
 
     let exe = env::current_exe().expect("test executable path");
-    for (lang, posix) in [("en-US", "C"), ("ru", "ru_RU.UTF-8"), ("uk", "uk_UA.UTF-8")] {
+    for (lang, posix) in [
+        ("en-US", "C"),
+        ("de", "de_DE.UTF-8"),
+        ("es", "es_ES.UTF-8"),
+        ("fr", "fr_FR.UTF-8"),
+        ("it", "it_IT.UTF-8"),
+        ("ja", "ja_JP.UTF-8"),
+        ("ko", "ko_KR.UTF-8"),
+        ("pl", "pl_PL.UTF-8"),
+        ("pt-BR", "pt_BR.UTF-8"),
+        ("ru", "ru_RU.UTF-8"),
+        ("uk", "uk_UA.UTF-8"),
+        ("zh-CN", "zh_CN.UTF-8"),
+    ] {
         let output = Command::new(&exe)
             .args([
                 "--exact",
@@ -142,58 +154,42 @@ fn check_parity(
 
 fn assert_plurals_for(lang: &str) {
     let catalog = Catalog::new("tally", ENGLISH_FTL);
-    match lang {
-        "en-US" => {
-            assert_eq!(
-                tr!(@ catalog, "history-count", count = 1_usize),
-                "1 calculation"
-            );
-            assert_eq!(
-                tr!(@ catalog, "history-count", count = 2_usize),
-                "2 calculations"
-            );
-            assert_eq!(
-                tr!(@ catalog, "history-count", count = 5_usize),
-                "5 calculations"
-            );
-        }
-        "ru" => {
-            assert_eq!(
-                tr!(@ catalog, "history-count", count = 1_usize),
-                "1 вычисление"
-            );
-            assert_eq!(
-                tr!(@ catalog, "history-count", count = 2_usize),
-                "2 вычисления"
-            );
-            assert_eq!(
-                tr!(@ catalog, "history-count", count = 5_usize),
-                "5 вычислений"
-            );
-            assert_eq!(
-                tr!(@ catalog, "history-count", count = 22_usize),
-                "22 вычисления"
-            );
-        }
-        "uk" => {
-            assert_eq!(
-                tr!(@ catalog, "history-count", count = 1_usize),
-                "1 обчислення"
-            );
-            assert_eq!(
-                tr!(@ catalog, "history-count", count = 2_usize),
-                "2 обчислення"
-            );
-            assert_eq!(
-                tr!(@ catalog, "history-count", count = 5_usize),
-                "5 обчислень"
-            );
-            assert_eq!(
-                tr!(@ catalog, "history-count", count = 22_usize),
-                "22 обчислення"
-            );
-        }
+    let cases: &[(usize, &str)] = match lang {
+        "en-US" => &[
+            (1, "1 calculation"),
+            (2, "2 calculations"),
+            (5, "5 calculations"),
+        ],
+        "de" => &[(1, "1 Berechnung"), (2, "2 Berechnungen")],
+        "es" => &[(1, "1 cálculo"), (2, "2 cálculos")],
+        "fr" => &[(0, "0 calcul"), (1, "1 calcul"), (2, "2 calculs")],
+        "it" => &[(1, "1 calcolo"), (2, "2 calcoli")],
+        "ja" => &[(3, "3件の計算")],
+        "ko" => &[(3, "계산 3건")],
+        "pl" => &[
+            (1, "1 obliczenie"),
+            (2, "2 obliczenia"),
+            (5, "5 obliczeń"),
+            (22, "22 obliczenia"),
+        ],
+        "pt-BR" => &[(0, "0 cálculo"), (1, "1 cálculo"), (2, "2 cálculos")],
+        "ru" => &[
+            (1, "1 вычисление"),
+            (2, "2 вычисления"),
+            (5, "5 вычислений"),
+            (22, "22 вычисления"),
+        ],
+        "uk" => &[
+            (1, "1 обчислення"),
+            (2, "2 обчислення"),
+            (5, "5 обчислень"),
+            (22, "22 обчислення"),
+        ],
+        "zh-CN" => &[(3, "3 条计算记录")],
         other => panic!("unexpected locale {other}"),
+    };
+    for &(count, expected) in cases {
+        assert_eq!(tr!(@ catalog, "history-count", count = count), expected);
     }
 }
 
